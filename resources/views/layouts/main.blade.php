@@ -22,11 +22,12 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
      @vite(['resources/sass/app.scss', 'resources/js/app.js', 'resources/css/modal_windows/EquipmentFiltration.css'
-     ,'resources/js/modal_windows/EquipmentFiltration.js', 'resources/js/filtration/ManufacturerEquipmentSearch.js'])
+     ,'resources/js/modal_windows/EquipmentFiltration.js', 'resources/js/filtration/ManufacturerEquipmentSearch.js'
+     ,'resources/js/helpers/changeLabelRadioButton_Login.js'])
   </head>
 <body>
     {{-- Шапка --}}
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
           <nav class="navbar bg-dark navbar-dark">
             <div class="container-fluid">

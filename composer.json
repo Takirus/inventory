@@ -6,6 +6,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "directorytree/ldaprecord-laravel": "^4.0",
         "laravel/framework": "^11.0",
         "laravel/tinker": "^2.9",
         "laravel/ui": "^4.6"
@@ -22,9 +23,10 @@
     "autoload": {
         "files": [
             "app/Helpers/IpHelperGenerate.php",
-            "app/Helpers/getColorByName.php"
+            "app/Helpers/getColorByName.php",
+            "app/Helpers/AuthHelper.php"
         ],
-        
+
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",

@@ -19,9 +19,9 @@
             <h4>Профиль</h4>
             <div class="card mb-4">
                 <div class="card-body">
-                    <p><strong>Имя:</strong> {{ $user->name }}</p>
-                    <p><strong>Email:</strong> {{ $user->email }}</p>
-                    <p><strong>Должность:</strong> {{ $user->position }}</p>
+                    <p><strong>Имя:</strong> {{ $user->name ? $user->name : 'Нет информации!' }}</p>
+                    <p><strong>Email:</strong> {{ $user->email ? $user->email : 'Нет информации!' }}</p>
+                    <p><strong>Должность:</strong> {{ $user->position ? $user->position : 'Нет информации!' }}</p>
                     <p><strong>Отдел:</strong> {{ $user->department->name ?? '—' }}</p>
                 </div>
             </div>

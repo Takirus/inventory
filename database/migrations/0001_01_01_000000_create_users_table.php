@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('position');
-            $table->string('email')->unique();
+            $table->string('position')->nullable();
+            $table->string('email')->unique()->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->integer('inside_code');
+            $table->integer('inside_code')->nullable();
             $table->integer('department_id')->nullable();
             $table->foreign('department_id')->references('id')
             ->on('departments')->onUpdate('cascade')

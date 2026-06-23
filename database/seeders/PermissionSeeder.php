@@ -30,7 +30,7 @@ class PermissionSeeder extends Seeder
             'close request', 'delete request', 'comment request',
 
             // Редактирование пользователей
-            'view users', 'create users', 'edit users', 'delete users',
+            'view users', 'view user details', 'create users', 'edit users', 'delete users',
 
             // Роли и права
             'view roles', 'create roles', 'edit roles', 'delete roles',

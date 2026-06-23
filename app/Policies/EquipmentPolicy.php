@@ -38,8 +38,7 @@ class EquipmentPolicy
      */
     public function update(User $user, Equipment $equipment): bool
     {
-        return $user->can('update equipment') ||
-            $user->hasRole('engineer');
+        return $user->can('update equipment');
     }
 
     /**
@@ -47,7 +46,7 @@ class EquipmentPolicy
      */
     public function delete(User $user, Equipment $equipment): bool
     {
-        return false;
+        return $user->can('delete equipment');
     }
 
     /**
@@ -64,5 +63,25 @@ class EquipmentPolicy
     public function forceDelete(User $user, Equipment $equipment): bool
     {
         return false;
+    }
+
+    public function assign(User $user, Equipment $equipment): bool
+    {
+        return $user->can('assign equipment');
+    }
+
+    public function changeStatus(User $user, Equipment $equipment): bool
+    {
+        return $user->can('change equipment status');
+    }
+
+    public function import(User $user, Equipment $equipment): bool
+    {
+        return $user->can('import equipment');
+    }
+
+    public function export(User $user, Equipment $equipment): bool
+    {
+        return $user->can('export equipment');
     }
 }

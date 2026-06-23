@@ -13,7 +13,7 @@ class RequestPolicy
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return $user->can('view all requests');
     }
 
     /**
@@ -21,7 +21,8 @@ class RequestPolicy
      */
     public function view(User $user, Request $request): bool
     {
-        return false;
+        return $user->can('view request details') ||
+            ($request->user_id === $user->id);
     }
 
     /**
@@ -29,7 +30,8 @@ class RequestPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->can('create request') ||
+            ($user->hasRole('engineer'));
     }
 
     /**
@@ -37,7 +39,7 @@ class RequestPolicy
      */
     public function update(User $user, Request $request): bool
     {
-        return false;
+        return $user->can('edit request');
     }
 
     /**
@@ -63,4 +65,30 @@ class RequestPolicy
     {
         return false;
     }
+
+    /**
+     * Проверка на наличие прав для прикрепления заявки
+     */
+    public function assign(User $user, Request $request): bool
+    {
+        return $user->can('assign request');
+    }
+
+    /**
+     * Проверка на наличие прав для закрытия заявки
+     */
+    public function close(User $user, Request $request): bool
+    {
+        return $user->can('close request');
+    }
+
+    /**
+     * Проверка на наличие прав для комментирования заявки
+     */
+    public function comment(User $user, Request $request): bool
+    {
+        return $user->can('comment request');
+    }
+
+
 }

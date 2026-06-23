@@ -25,7 +25,6 @@ return new class extends Migration
             ->onDelete('set null');
             $table->rememberToken();
             $table->timestamps();
-            $table->string('role')->default('employee');
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

@@ -3,7 +3,9 @@
 namespace Database\Seeders;
 
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\PermissionRegistrar;
 use Spatie\Permission\Models\Role;
+use Illuminate\Database\Seeder;
 use App\Models\User;
 
 class PermissionSeeder extends Seeder
@@ -14,7 +16,7 @@ class PermissionSeeder extends Seeder
     public function run(): void
     {
         //Сброс кэша (Нужен согласно документации, даже при первом запуске)
-        PermissionRegistrar::class->forgetCachedPermissions();
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
         //Права
         $permissions = [
@@ -47,7 +49,7 @@ class PermissionSeeder extends Seeder
             $admin->givePermissionTo($permission);
         }
 
-        $engineer = Role::create(['name' => 'executor']);
+        $engineer = Role::create(['name' => 'engineer']);
         $engineer->givePermissionTo(['view equipment', 'view equipment details', 'create equipment',
             'edit equipment', 'delete equipment', 'assign equipment',
             'unassign equipment', 'change equipment status',

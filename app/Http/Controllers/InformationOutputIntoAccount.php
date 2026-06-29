@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 class InformationOutputIntoAccount extends Controller
 {
@@ -85,8 +86,7 @@ class InformationOutputIntoAccount extends Controller
         $equipments = Equipment::where('user_id', $user->id)->get();
         $requests = ModelsRequest::where('user_id', $user->id)->get();
 
-
-        if($user->role === 'admin') {
+        if($user->hasRole('admin') || $user->hasRole('engineer')){
             return view('pers_account.admin', compact('user',
             'countEmployees',
             'countFreeEquipment',
@@ -94,11 +94,16 @@ class InformationOutputIntoAccount extends Controller
             'countActiveRequests',
         ));
         }
-        elseif($user->role === 'employee'){
+
+        if($user->hasRole('employee')){
 
             return view('pers_account.user', compact('user',
         'equipments',
         'requests'));
+        }
+
+        else{
+            return redirect()->route('index')->with('error', 'Ошибка доступа!');
         }
 
     }

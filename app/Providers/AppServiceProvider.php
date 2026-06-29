@@ -16,12 +16,13 @@ class AppServiceProvider extends ServiceProvider
                 UpdateLastLoginAt::class
             ]
     ];
-    
+
     /**
      * Register any application services.
      */
     public function register(): void
     {
+
 
     }
 
@@ -30,13 +31,19 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //Gate::policy(User::class, Admin::class);
+        /*//Gate::policy(User::class, Admin::class);
         Gate::define('admin-only', function(User $user){
             return $user->role === 'admin';
         });
 
         Gate::define('user-only', function(User $user){
             return $user->role === 'employee';
-        });
+        });*/
+
+        Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Equipment::class, EquipmentPolicy::class);
+        Gate::policy(Request::class, RequestPolicy::class);
+        Gate::policy(Role::class, RolePolicy::class);
+
     }
 }

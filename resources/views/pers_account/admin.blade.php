@@ -5,9 +5,9 @@
     {{-- Приветствие --}}
     <div class="mb-5 text-center">
         <h2 class="mb-3">Привет, {{ $user->name }}</h2>
-        <p class="mb-1">Ваша роль: @if ($user->role === 'admin')
+        <p class="mb-1">Ваша роль: @if ($user->hasRole('admin'))
             <strong>Администратор</strong>
-        @else
+        @elseif($user->hasRole('employee'))
             <strong>Сотрудник</strong>
         @endif
         <p>Дата и время последнего захода: <strong>{{ $user->previous_login_at ? $user->previous_login_at : 'Никогда' }}</strong></p>
@@ -33,9 +33,9 @@
                 <div class="card">
                     <div class="card-body">
                         <h6>Активных устройств:</h6>
-                        <h4> 
+                        <h4>
                             <a class="icon-link icon-link-hover" href="{{ route('admin.equipments.index', ['status' => ['В использовании'], 'pages' => '10']) }}">
-                            {{ $countActiveEquipment }} 
+                            {{ $countActiveEquipment }}
                             </a>
                         </h4>
                     </div>
@@ -59,7 +59,7 @@
                         <h6>Активные заявки:</h6>
                         <h4>
                             <a class="icon-link icon-link-hover" href="{{ route('admin.requests.index', [
-                            'status' => ['Новая','Отложена','В работе','Требуется дополнительная информация'], 
+                            'status' => ['Новая','Отложена','В работе','Требуется дополнительная информация'],
                             'pages' => '10'
                             ]) }}">
                                 {{ $countActiveRequests }}

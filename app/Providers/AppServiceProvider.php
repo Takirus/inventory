@@ -4,6 +4,13 @@ namespace App\Providers;
 
 use App\Listeners\UpdateLastLoginAt;
 use App\Models\User;
+use App\Policies\UserPolicy;
+use App\Models\Equipment;
+use App\Policies\EquipmentPolicy;
+use App\Models\Request;
+use App\Policies\RequestPolicy;
+use App\Models\Role;
+use App\Policies\RolePolicy;
 use App\Policies\Admin;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Gate;

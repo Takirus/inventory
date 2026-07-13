@@ -96,15 +96,11 @@ class InformationOutputIntoAccount extends Controller
         }
 
         if($user->hasRole('employee')){
-
             return view('pers_account.user', compact('user',
         'equipments',
         'requests'));
         }
 
-        else{
-            return redirect()->route('index')->with('error', 'Ошибка доступа!');
-        }
-
+        abort(403,'У Вас нет доступа к данной странице!');
     }
 }

@@ -35,6 +35,8 @@ class User extends Authenticatable implements LdapAuthenticatable
         'domain',
     ];
 
+    protected array $guard_name = ['web', 'ad'];
+
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);

@@ -64,6 +64,16 @@ Route::middleware('multi-auth')->group(function () {
         });
     });
 
+    //Редактирование ролей
+    Route::group(['namespace' => 'App\Http\Controllers\Admin', 'prefix' => 'admin'], function () {
+        Route::group(['namespace' => 'Roles'], function () {
+            Route::get('/roles', 'RoleController@index')->name('admin.roles.index');
+            Route::get('/roles/{role}/edit', 'RoleController@edit')->name('admin.roles.edit');
+            Route::put('/roles/{role}', 'RoleController@update')->name('admin.roles.update');
+        });
+    });
+
+
     // AJAX маршруты
     Route::get('/ajax/filter', [\App\Http\Controllers\Admin\Equipments\AjaxController::class, 'filterRefreshEquipment']);
     Route::get('/ajax/get-object', [\App\Http\Controllers\Admin\Equipments\AjaxController::class, 'searchObjectEquipment']);

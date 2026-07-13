@@ -3,6 +3,8 @@
 namespace App\Helpers;
 
 use Illuminate\Support\Facades\Auth;
+use App\Models\Role;
+use App\Models\Permission;
 
 class AuthHelper
 {
@@ -31,13 +33,47 @@ class AuthHelper
         return null;
     }
 
+    // ====================== ДОПОЛНИТЕЛЬНЫЕ ХЕЛПЕРЫ ДЛЯ SPATIE ======================
+
     /**
-     * Проверка - аутентифицирован ли пользователь
-     * @return bool
+     * Проверка роли с учётом текущего guard'а
      */
-    public static function check()
+    public static function hasRole($role)
     {
-        return Auth::guard('ad')->check() || Auth::guard('web')->check();
+        $user = self::user();
+        $guard = self::guard();
+
+        if (!$user) return false;
+
+        return $user->hasRole($role, $guard);
+    }
+
+    /**
+     * Проверка права с учётом текущего guard'а
+     */
+    public static function can($permission)
+    {
+        $user = self::user();
+        $guard = self::guard();
+
+        if (!$user) return false;
+
+        return $user->can($permission, $guard);
+    }
+
+    /**
+     * Получить роль
+     */
+    public static function getRole()
+    {
+        $guard = self::guard();
+        $user  = self::user();
+
+        if (!$user) return null;
+
+        return Role::where('name', $user->role ?? $user->getRoleNames()[0] ?? '')
+            ->where('guard_name', $guard)
+            ->first();
     }
 
 }

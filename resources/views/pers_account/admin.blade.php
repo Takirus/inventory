@@ -13,6 +13,12 @@
         <p>Дата и время последнего захода: <strong>{{ $user->previous_login_at ? $user->previous_login_at : 'Никогда' }}</strong></p>
     </div>
 
+    <h4>
+        <a class="icon-link icon-link-hover" href="{{ route('admin.roles.index')}}">
+            Редактирование прав пользователей
+        </a>
+    </h4>
+
     {{-- Статистика --}}
     <div class="mb-5">
         <h4 class="mb-3 text-center">Текущая информация о предприятии</h4>

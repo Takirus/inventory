@@ -101,6 +101,8 @@ class InformationOutputIntoAccount extends Controller
         'requests'));
         }
 
+//        $user->assignRole('admin');
+
         abort(403,'У Вас нет доступа к данной странице!');
     }
 }

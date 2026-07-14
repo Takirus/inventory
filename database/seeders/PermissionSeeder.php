@@ -42,7 +42,7 @@ class PermissionSeeder extends Seeder
 
         foreach ($permissions as $permission) {
             Permission::create(['name' => $permission, 'guard_name' => 'ad']);
-            Permission::create(['name' => $permission, 'guard_name' => 'web']);
+//            Permission::create(['name' => $permission, 'guard_name' => 'web']);
         }
 
         $adminAd = Role::create(['name' => 'admin', 'guard_name' => 'ad']);
@@ -50,10 +50,10 @@ class PermissionSeeder extends Seeder
             $adminAd->givePermissionTo($permission);
         }
 
-        $adminWeb = Role::create(['name' => 'admin', 'guard_name' => 'web']);
+/*        $adminWeb = Role::create(['name' => 'admin', 'guard_name' => 'web']);
         foreach ($permissions as $permission) {
             $adminWeb->givePermissionTo($permission);
-        }
+        }*/
 
         $engineerAd = Role::create(['name' => 'engineer','guard_name' => 'ad']);
         $engineerAd->givePermissionTo(['view equipment', 'view equipment details', 'create equipment',
@@ -64,19 +64,19 @@ class PermissionSeeder extends Seeder
             'view request details', 'edit request', 'assign request',
             'close request', 'delete request', 'comment request',]);
 
-        $engineerWeb = Role::create(['name' => 'engineer','guard_name' => 'web']);
+/*        $engineerWeb = Role::create(['name' => 'engineer','guard_name' => 'web']);
         $engineerWeb->givePermissionTo(['view equipment', 'view equipment details', 'create equipment',
             'edit equipment', 'delete equipment', 'assign equipment',
             'unassign equipment', 'change equipment status',
             'import equipment', 'export equipment',
             'create request', 'view own requests', 'view all requests',
             'view request details', 'edit request', 'assign request',
-            'close request', 'delete request', 'comment request',]);
+            'close request', 'delete request', 'comment request',]);*/
 
         $userAd = Role::create(['name' => 'user','guard_name' => 'ad']);
         $userAd->givePermissionTo(['create request', 'view own requests']);
 
-        $userWeb = Role::create(['name' => 'user','guard_name' => 'web']);
-        $userWeb->givePermissionTo(['create request', 'view own requests']);
+/*        $userWeb = Role::create(['name' => 'user','guard_name' => 'web']);
+        $userWeb->givePermissionTo(['create request', 'view own requests']);*/
     }
 }

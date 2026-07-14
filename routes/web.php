@@ -70,6 +70,8 @@ Route::middleware('multi-auth')->group(function () {
             Route::get('/roles', 'RoleController@index')->name('admin.roles.index');
             Route::get('/roles/{role}/edit', 'RoleController@edit')->name('admin.roles.edit');
             Route::put('/roles/{role}', 'RoleController@update')->name('admin.roles.update');
+            //Синхронизация прав для ролей (AD и web guard)
+            Route::post('/ajax/roles/sync-permissions', ['RoleController', 'syncPermissions'])->name('admin.roles.sync-permissions');
         });
     });
 

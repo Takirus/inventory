@@ -23,7 +23,7 @@
 
      @vite(['resources/sass/app.scss', 'resources/js/app.js', 'resources/css/modal_windows/EquipmentFiltration.css'
      ,'resources/js/modal_windows/EquipmentFiltration.js', 'resources/js/filtration/ManufacturerEquipmentSearch.js'
-     ,'resources/js/helpers/changeLabelRadioButton_Login.js'])
+     ,'resources/js/helpers/changeLabelRadioButton_Login.js', 'resources/js/admin/roles/changeGuard.js'])
   </head>
 <body>
     {{-- Шапка --}}

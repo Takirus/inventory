@@ -1,50 +1,57 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('changeGuard');
-    const inputs = form.querySelectorAll('input[name="guard"]');
+import $ from 'jquery';
+$(document).ready(function () {
+    $("form#changeGuard").on('change', 'input[type="checkbox"]', function (event) {
+         const baseEditUrl = "/admin/roles/";
+         event.preventDefault();
+         var guards = $( "form" ).serialize();
+         var table = $("#RolesPermissionTable_tbody");
 
-    async function updateTable() {
-        const selectedGuards = [];
+         $.get("/admin/ajax/roles/guardUpdate", guards, function (response) {
+             table.empty();
 
-        inputs.forEach(input => {
-            if (input.checked) selectedGuards.push(input.id === 'checkAD' ? 'ad' : 'web');
-        });
+             $.each(response.roles, function (index, role) {
+                 var permissions = '';
 
-        if (selectedGuards.length === 0) selectedGuards.push('web');
+                 if(role.permissions && role.permissions.length > 0) {
+                     $.each(role.permissions, function (pIndex, permission) {
+                         permissions += `<span class="badge bg-success me-1">${permission.name}</span>`;
+                     })
+                 } else {
+                     permissions +=  `<span class="text-muted">нет прав</span>`;
+                 }
 
-        try {
-            const response = await fetch(window.location.pathname, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify({ guard: selectedGuards })
-            });
+                 var row = '<tr>' +
+                     '<td>' + '<strong>' + role.name + '</strong>' + '</td>'
+                     + '<td>' + '<strong>' + role.guard_name + '</strong>' + '</td>'
+                     +'<td>' + permissions + '</td>'
+                     + '<td>' +
+                        '<a href="' + baseEditUrl + role.id + '/edit" ' +
+                        'class="btn btn-sm btn-warning">' +
+                        'Редактировать' +
+                     '</a>' +
+                 '</td>' +
+                     '</tr>';
 
-            const data = await response.json();
+                 table.append(row);
+             })
 
-            if (data.success) {
-                // Обновляем ТОЛЬКО таблицу
-                const tbody = document.querySelector('table tbody');
-                tbody.innerHTML = data.html;
+             // Для очистки сообщения с ошибкой после повторного (успешного) запроса
+             $('#errorResponse').addClass('d-none')
+                 .removeClass('d-block');
 
-                // Обновляем заголовок
-                const pageTitle = document.querySelector('h1');
-                if (pageTitle) pageTitle.textContent = data.pageTitle;
-
-                // Сохраняем галочки
-                inputs.forEach(input => {
-                    input.checked = selectedGuards.includes(input.id === 'checkAD' ? 'ad' : 'web');
-                });
-            }
-        } catch (err) {
-            console.error(err);
-            alert('Ошибка обновления таблицы');
-        }
-    }
-
-    inputs.forEach(input => input.addEventListener('change', updateTable));
-
-    // Инициализация
-    if (form) updateTable();
+         }, 'json').fail(function(xhr) {
+             if(xhr.status === 422)
+             {
+                 table.empty();
+                 $('#errorResponse').text(xhr.responseJSON.message)
+                     .addClass('d-block')
+                     .removeClass('d-none');
+             }
+             else{
+                 $('#errorResponse').text('Произошла ошибка на стороне сервера')
+                     .addClass('d-block')
+                     .removeClass('d-none');
+             }
+         });
+    });
 });

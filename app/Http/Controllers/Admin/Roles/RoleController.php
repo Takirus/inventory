@@ -11,23 +11,74 @@ class RoleController extends Controller
 {
     public function index(Request $request)
     {
-        $selectedGuards = $request->query('guard', ['web']);
-
-        $roles = Role::whereIn('guard_name', $selectedGuards)
+        $roles = Role::whereIn('guard_name', ['web'])
             ->with('permissions')
             ->orderBy('name')
             ->get();
 
-        // Галочки для формы
-        $checkAD = in_array('ad', $selectedGuards) ? 'checked' : '';
-        $checkWeb = in_array('web', $selectedGuards) ? 'checked' : '';
-
-        // Только таблица (без навигации, head, body)
-        $html = view('admin.roles.table-body', compact('roles'))
-            ->render();
-
-        return view('admin.roles.index', compact('roles', 'checkAD', 'checkWeb'));
+        return view('admin.roles.index', compact('roles'));
     }
+
+    public function guardUpdate(Request $request)
+    {
+        $data = $request->validate([
+            'guard' => 'required|array|in:checkWeb,checkAD',
+            'permLanguage' => 'required|string|in:Ru,En'
+        ]);
+
+        $guards = [];
+        $permissionsLanguage = $data['permLanguage'];
+
+        if(is_array($data['guard'])){
+            if(in_array('checkWeb', $data['guard'])) {
+                $guards[] = 'web';
+            }
+
+            if(in_array('checkAD', $data['guard'])) {
+                $guards[] = 'ad';
+            }
+        } else{
+            return response()->json([
+                'success' => false,
+                'message' => "The given data was invalid.",
+            ]);
+        }
+
+
+        if($permissionsLanguage === "En")
+        {
+            $roles = Role::whereIn('guard_name', $guards)
+                ->with('permissions')
+                ->orderBy('name')
+                ->get();
+        }
+        elseif($permissionsLanguage === "Ru")
+        {
+            $roles = Role::whereIn('guard_name', $guards)
+                ->with('permissions')
+                ->orderBy('name')
+                ->get();
+
+            foreach ($roles as $role){
+                foreach($role->permissions as $permission){
+                    $translatedPermission = __('permissions', ['name' => $permission->name]);
+                }
+            }
+            $roles->permissions = [];
+
+            foreach ($translatedPermission as $permission){
+                $roles->permissions[] = $permission;
+            }
+        }
+        dd($roles->permissions);
+
+        return response()->json([
+            'success' => true,
+            'guards'  => $guards,
+            'roles'  => $roles
+        ]);
+    }
+
 
     public function edit(Role $role)
     {

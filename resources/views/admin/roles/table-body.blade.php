@@ -13,26 +13,7 @@
     </tr>
     </thead>
     <tbody id="RolesPermissionTable_tbody">
-    @foreach ($roles as $role)
-        <tr>
-            <td><strong>{{ $role->name }}</strong></td>
-            <td><strong>{{ $role->guard_name }}</strong></td>
-            <td>
-                @if ($role->permissions->count())
-                    @foreach ($role->permissions as $perm)
-                        <span class="badge bg-success">{{ $perm->name }}</span>
-                    @endforeach
-                @else
-                    <span class="text-muted">нет прав</span>
-                @endif
-            </td>
-            <td>
-                <a href="{{ route('admin.roles.edit', $role) }}" class="btn btn-sm btn-warning">
-                    Редактировать
-                </a>
-            </td>
-        </tr>
-    @endforeach
+
     </tbody>
 </table>
 

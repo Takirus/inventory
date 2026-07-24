@@ -60,17 +60,14 @@ class RoleController extends Controller
                 ->get();
 
             foreach ($roles as $role){
-                foreach($role->permissions as $permission){
-                    $translatedPermission = __('permissions', ['name' => $permission->name]);
-                }
-            }
-            $roles->permissions = [];
+                $role->permissions->transform(function ($permission) {
+                    $translatedName = __('permissions.' . $permission->name);
 
-            foreach ($translatedPermission as $permission){
-                $roles->permissions[] = $permission;
+                    $permission->name = $translatedName;
+                    return $permission;
+                });
             }
         }
-        dd($roles->permissions);
 
         return response()->json([
             'success' => true,

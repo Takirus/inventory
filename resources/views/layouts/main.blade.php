@@ -46,8 +46,6 @@
           </nav>
 
             <ul class="navbar-nav ms-auto">
-
-              @can('admin-only')
               <!-- Сделать CRUD для сущности  -->
               {{--
                 @if(Route::currentRouteName() !== 'department.index')
@@ -55,36 +53,19 @@
                 @endif
               --}}
 
-                @if(Route::currentRouteName() !== 'admin.users.index')
-                <li class="nav-item"><a class="nav-link text-white" href={{ route('admin.users.index') }}>Сотрудники</a></li>
-                @endif
+                @can('view users')
+                    <li class="nav-item"><a class="nav-link text-white" href={{ route('admin.users.index') }}>Сотрудники</a></li>
+                @endcan
 
-                @if(Route::currentRouteName() !== 'admin.equipments.index')
-                <li class="nav-item"><a class="nav-link text-white" href={{ route('admin.equipments.index') }}>Оборудование</a></li>
-                @endif
+                @can('view equipment')
+                    <li class="nav-item"><a class="nav-link text-white" href={{ route('admin.equipments.index') }}>Оборудование</a></li>
+                @endcan
 
-               <!-- Сделать CRUD для сущности  -->
-               {{--
-                @if(Route::currentRouteName() !== 'software.index')
-                <li class="nav-item"><a class="nav-link text-white" href={{ route('software.index') }}>Софт</a></li>
-                @endif
-               --}}
+                @can('view all requests')
+                    <li class="nav-item"><a class="nav-link text-white" href={{ route('admin.requests.index') }}>Заявки</a></li>
+                @endcan
 
-               <!-- Сделать CRUD для сущности  -->
-               {{--
-                @if(Route::currentRouteName() !== 'login.index')
-                <li class="nav-item"><a class="nav-link text-white" href={{ route('login.index') }}>Учётные данные</a></li>
-                @endif
-               --}}
-
-                @if(Route::currentRouteName() !== 'admin.request.index')
-                <li class="nav-item"><a class="nav-link text-white" href={{ route('admin.requests.index') }}>Заявки</a></li>
-                @endif
-              @endcan
-
-              @can('user-only')
                 <li class="nav-item"><a class="nav-link text-white" href={{route('account.index')}}>Личный кабинет</a></li>
-              @endcan
               <li class="nav-item">
               @if(auth()->check())
                   <form action="{{ route('logout') }}" method="POST">

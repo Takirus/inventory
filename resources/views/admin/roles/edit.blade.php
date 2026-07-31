@@ -16,8 +16,8 @@
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox"
                                        name="permissions[]"
-                                       value="{{ $permission->name }}"
-                                    {{ $role->hasPermissionTo($permission->name) ? 'checked' : '' }}>
+                                       value="{{ $permission->display_original }}"
+                                    {{ $role->hasPermissionTo($permission->display_original) ? 'checked' : '' }}>
                                 <label class="form-check-label">
                                     {{ $permission->name }}
                                 </label>

@@ -6,7 +6,7 @@
   <div class="row justify-content-center">
     <form action="{{ route('admin.users.index') }}" method="GET">
         <div class="row justify-content-center g-4 align-items-center">
-    
+
             <div class="col-auto">
                 <input class="form-control" type="text" name="name_employee" value="{{ $nameEmployee_value }}" placeholder="Имя сотрудника">
             </div>
@@ -14,7 +14,7 @@
             <div class="col-auto">
               <input class="form-control" type="text" name="position" value="{{ $position_value }}" placeholder="Должность">
           </div>
-        
+
             <div class="col-auto">
                 <select class="form-select" name="status" aria-label="статус сотрудника">
                     <option value="" selected>Статус сотрудника</option>
@@ -36,7 +36,7 @@
                   <option value="Импортозамещение" {{ request('department') == 'Импортозамещение' ? 'selected' : '' }}>Импортозамещение</option>
               </select>
           </div>
-    
+
             <div class="col-auto d-flex align-items-center">
                 <label for="pages" class="me-2 mb-0">Показать:</label>
                 <select name="pages" id="pages" class="form-select w-auto"
@@ -46,11 +46,11 @@
                     <option value="18" {{ request('pages') == 18 ? 'selected' : '' }}>18</option>
                 </select>
             </div>
-    
+
             <div class="col-auto">
                 <button type="submit" class="btn btn-secondary">Найти</button>
             </div>
-    
+
           </div>
       </form>
     </div>
@@ -73,7 +73,7 @@
                 </svg>
                 {{ $user->inside_code }}
             </li>
-            <li class="list-group-item d-flex align-items-center justify-content-center"> 
+            <li class="list-group-item d-flex align-items-center justify-content-center">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope me-1" viewBox="0 0 16 16">
                     <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
                   </svg> {{ $user->email }}
@@ -101,8 +101,13 @@
             </li>
             </ul>
             <div class="card-body">
-                <a href="{{route('admin.users.show', $user->id)}}" class="card-link">Подробнее</a>
-                <a href="{{route('admin.users.edit', $user->id)}}" class="card-link">Редактировать</a>
+                @can('view user details')
+                    <a href="{{route('admin.users.show', $user->id)}}" class="card-link">Подробнее</a>
+                @endcan
+
+                @can('edit users')
+                        <a href="{{route('admin.users.edit', $user->id)}}" class="card-link">Редактировать</a>
+                @endcan
             </div>
             </div>
         </div>

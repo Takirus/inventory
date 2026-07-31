@@ -72,14 +72,32 @@ class RoleController extends Controller
         return response()->json([
             'success' => true,
             'guards'  => $guards,
-            'roles'  => $roles
+            'roles'  => $roles,
+            'language' => $permissionsLanguage
         ]);
     }
 
 
-    public function edit(Role $role)
+    public function edit(Request $request,Role $role)
     {
-        $permissions = Permission::all();
+        $data = $request->validate([
+            'language' => 'required|string|in:Ru,En',
+            'guard_name' => 'required|string|in:web,ad'
+        ]);
+
+        $permissions = Permission::where('guard_name', $data['guard_name'])->get();
+
+        foreach ($permissions as $permission) {
+            $originalName = $permission->getOriginal('name');
+
+            $displayName = $data['language'] === 'Ru'
+                ? __('permissions.' . $originalName)
+                : $originalName;
+
+            $permission->name = $displayName;
+            $permission->display_original = $originalName;
+        }
+
         return view('admin.roles.edit', compact('role', 'permissions'));
     }
 
@@ -89,6 +107,7 @@ class RoleController extends Controller
             'permissions' => 'nullable|array',
             'permissions.*' => 'exists:permissions,name',
         ]);
+
 
         $role->syncPermissions($validated['permissions'] ?? []);
 

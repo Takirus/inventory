@@ -45,7 +45,7 @@
 
                 <div id="errorResponse" class="invalid-feedback fw-bold"></div>
 
-                <form method="POST" id="syncForm" action="{{ route('admin.roles.index') }}">
+               {{-- <form method="POST" id="syncForm" action="{{ route('admin.roles.index') }}">
                     @csrf
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="syncCheckbox" name="sync_ad_and_web">
@@ -53,7 +53,7 @@
                             Включить синхронизацию прав (для ролей, созданных через AD и Web-идентификацию)
                         </label>
                     </div>
-                </form>
+                </form>--}}
             </div>
         </div>
     </div>

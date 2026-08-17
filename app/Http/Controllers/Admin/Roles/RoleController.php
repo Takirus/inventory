@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Role;
 use App\Models\Permission;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Lang;
 
 class RoleController extends Controller
 {
@@ -54,16 +55,21 @@ class RoleController extends Controller
         }
         elseif($permissionsLanguage === "Ru")
         {
+            $translations = Lang::get('permissions');
+            $hasTranslations = is_array($translations);
+
             $roles = Role::whereIn('guard_name', $guards)
                 ->with('permissions')
                 ->orderBy('name')
                 ->get();
 
             foreach ($roles as $role){
-                $role->permissions->transform(function ($permission) {
-                    $translatedName = __('permissions.' . $permission->name);
-
-                    $permission->name = $translatedName;
+                $role->permissions->transform(function ($permission) use ($translations, $hasTranslations) {
+//                    $translatedName = __('permissions.' . $permission->name);
+//                    $permission->name = $translatedName;
+                    if ($hasTranslations && isset($translations[$permission->name])) {
+                        $permission->name = $translations[$permission->name];
+                    }
                     return $permission;
                 });
             }

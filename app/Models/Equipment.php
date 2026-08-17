@@ -41,10 +41,6 @@ class Equipment extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function logins(): BelongsTo
-    {
-        return $this->BelongsTo(Login::class);
-    }
 
     public function statusEquipment()
     {

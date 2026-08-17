@@ -21,18 +21,17 @@ class EquipmentFileSeeder extends Seeder
         foreach($IDs_Equipments as $equipmentId)
         {
             $equipment = Equipment::find($equipmentId);
-            
+
             $countTypes = rand(1,4);
             for($i = 0; $i <= $countTypes; $i++)
             {
                 $t = fake()->randomElement($IDs_Types);
                 $type = TypeEquipmentFile::find($t);
-
                 EquipmentFile::factory()
                 ->withEquipment($equipment)
                 ->withType($type)
                 ->create();
             }
-        } 
+        }
     }
 }

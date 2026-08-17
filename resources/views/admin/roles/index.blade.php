@@ -3,7 +3,7 @@
 @section('content')
     <div class="container mt-4">
 
-        @include('admin.roles.table-body')
+        @include('admin.roles.table')
 
         <div class="card mt-4">
             <div class="card-header">

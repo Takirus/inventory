@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Request as RequestModel;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -21,11 +22,11 @@ class RequestNotification extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(RequestModel $request, string $action, string $role)
+    public function __construct(RequestModel $request, string $action, User $user)
     {
         $this->request = $request;
         $this->action = $action;
-        $this->role = $role;
+        $this->role = $user->hasRole('admin') ? 'admin' : 'user';
     }
 
     public function build(){
@@ -35,7 +36,7 @@ class RequestNotification extends Mailable
                 ->view('mail.request_notification_create');
         }
 
-        if($this->action === 'create' && $this->role === 'employee')
+        if($this->action === 'create' && $this->role === 'user')
         {
             return $this->subject('Созданна заявка')
                 ->view('mail.user_request_notification_create');
@@ -47,7 +48,7 @@ class RequestNotification extends Mailable
                 ->view('mail.request_notification_update');
         }
 
-        if($this->action === 'update' && $this->role === 'employee')
+        if($this->action === 'update' && $this->role === 'user')
         {
             return $this->subject('Заявка обновлена')
                 ->view('mail.user_request_notification_update');

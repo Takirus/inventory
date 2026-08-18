@@ -81,7 +81,6 @@ class CreateController extends Controller
 
         $userEmail = $requestUser->user->email;
 
-        //TODO Добавить QUEUE
         Mail::to($userEmail)->send(new RequestNotification($requestUser, 'create', 'admin'));
 
         return redirect()->route('admin.requests.index')->with('success','Заявка успешно создана!');

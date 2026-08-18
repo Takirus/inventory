@@ -14,7 +14,7 @@
             <label for="title" class="form-label">Заголовок</label>
             <input type="text" class="form-control" id="title" name="title" required>
           </div>
-          
+
           <div class="mb-3">
             <label for="description" class="form-label">Описание проблемы</label>
             <textarea type="text" class="form-control" id="description" name="description" rows=3 required> </textarea>
@@ -27,7 +27,6 @@
                 @foreach($equipments as $equipment)
                 @php
                   $type_equipment = App\Models\TypeEquipment::where('id',$equipment->type_id)->first();
-                  
                 @endphp
                     <option
                         value="{{ $equipment->id }}">{{$type_equipment->name}} - {{$equipment->model}}</option>

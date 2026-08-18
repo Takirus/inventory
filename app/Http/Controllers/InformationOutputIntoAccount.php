@@ -95,7 +95,7 @@ class InformationOutputIntoAccount extends Controller
         ));
         }
 
-        if($user->hasRole('employee')){
+        if($user->hasRole('user')){
             return view('pers_account.user', compact('user',
         'equipments',
         'requests'));

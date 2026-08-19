@@ -15,7 +15,7 @@
             <label for="name" class="form-label">Имя</label>
             <input type="text" class="form-control" id="name" name="name" required  value="{{$user->name}}">
           </div>
-          
+
           <div class="mb-3">
             <label for="position" class="form-label">Должность</label>
             <input type="text" class="form-control" id="position" name="position"  value="{{$user->position}}" required>
@@ -31,20 +31,6 @@
             <input type="text" class="form-control" id="inside_code" name="inside_code" value="{{$user->inside_code}}" required>
           </div>
 
-          <div class="mb-3">
-            <label for="role" class="form-label">Выберите роль:</label>
-            <select class="form-select" id="role" name="role">
-                <option value="" selected disabled>Роль сотрудника</option>
-                @php
-                  $roles = ['admin',
-                  'employee'];
-                @endphp
-                @foreach($roles as $role)
-                    <option value="{{ $user->role }}" 
-                      {{ $user->role  == $role ? 'selected' : ' ' }}>{{$role}}</option>
-                @endforeach
-            </select>
-          </div>
 
           <div class="mb-3">
             <label for="department_id" class="form-label">Выберите отдел сотрудника:</label>
@@ -56,6 +42,27 @@
                 @endforeach
             </select>
           </div>
+
+            <div class="mb-3">
+                <label class="form-label">Роли пользователя:</label>
+                <div>
+                    @foreach($roles as $role)
+                        <div class="form-check form-check-inline">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="role_{{ $role->id }}"
+                                name="roles[]"
+                                value="{{ $role->id }}"
+                                {{ $user->roles->contains($role->id) ? 'checked' : '' }}
+                            >
+                            <label class="form-check-label" for="role_{{ $role->id }}">
+                                {{ $role->name }}
+                            </label>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
 
           <div class="mb-3">
             <label for="status_id" class="form-label">Выберите статус сотрудника:</label>
@@ -87,6 +94,13 @@
                 {{ session('success') }}
             </div>
           @endif
+
+            @if (session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+
 
         </form>
       </div>

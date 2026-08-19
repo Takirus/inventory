@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Employee\Requests;
 
+use App\Jobs\RequestNotificationJob;
 use App\Mail\RequestNotification;
+use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Equipment;
@@ -65,12 +67,10 @@ class CreateController extends Controller
             'changed_at' => now(),
         ]);
 
+//        RequestNotificationJob::dispatch($request, 'create', 'user');
 
-        //TODO Добавить QUEUE
         Mail::to($user->email)
             ->send(new RequestNotification($request, 'create', $user));
-//        Mail::to('amosow.steopa@yandex.ru')
-//            ->send(new RequestNotification($request, 'create', $user));
 
         return redirect()->route('account.index')->with('success','Заявка успешно создана!');
 

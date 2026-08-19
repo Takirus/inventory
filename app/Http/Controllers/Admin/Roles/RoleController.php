@@ -91,6 +91,7 @@ class RoleController extends Controller
             'guard_name' => 'required|string|in:web,ad'
         ]);
 
+
         $permissions = Permission::where('guard_name', $data['guard_name'])->get();
 
         foreach ($permissions as $permission) {

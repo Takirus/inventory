@@ -12,10 +12,10 @@ export default defineConfig({
         }),
     ],
     server: {
-        host: 'inventory.com',
+        host: 'localhost',
         cors: true,
         hmr: {
-            host: 'inventory.com',
+            host: 'localhost',
         },
     },
 });

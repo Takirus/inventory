@@ -26,7 +26,12 @@ class RequestNotification extends Mailable
     {
         $this->request = $request;
         $this->action = $action;
-        $this->role = $user->hasRole('admin') ? 'admin' : 'user';
+        if($user->hasRole('admin')){
+            $this->role = 'admin';
+        } elseif($user->hasRole('user')){
+            $this->role = 'user';
+        }
+        else $this->role = 'engineer';
     }
 
     public function build(){
